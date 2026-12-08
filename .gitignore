@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+.angular/
+__screenshots__/
+coverage/
+
+# Local databases and runtime data
+Backend/data/
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# Logs
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local-only overrides
+.env.local
+.env.*.local
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+Backend/.env
+Backend/.env.*
+!Backend/.env.example
+# NOTE: the project `.env` files are committed on purpose so the hackathon
+# demo runs with a single `docker compose up -d`. If this repository is ever
+# made public, rotate the OpenRouter key and JWT secret first.
+
+# Stray process output
+*.err

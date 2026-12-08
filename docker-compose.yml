@@ -1,0 +1,30 @@
+services:
+  backend:
+    build:
+      context: ./Backend
+    env_file:
+      - ./.env
+    volumes:
+      - rassa-data:/app/data
+    restart: unless-stopped
+    networks:
+      - rassa
+
+  frontend:
+    build:
+      context: ./Frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - rassa
+
+volumes:
+  rassa-data:
+
+networks:
+  rassa:
+    driver: bridge
